@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub de Ciberseguridad y Análisis de Amenazas</title>
+    <style>
+        /* --- NUEVA PALETA DE COLORES Y ESTILOS BASE --- */
+        :root {
+            --bg-main: #0f111a;
+            --bg-surface: #161925;
+            --bg-surface-alt: #1e2235;
+            --neon-cyan: #00f0ff;
+            --neon-purple: #9d4edd;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --border-color: #262b40;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        /* --- HERO HEADER REDISEÑADO --- */
+        .hero-banner {
+            background: radial-gradient(circle at top right, rgba(157, 78, 221, 0.15), transparent), 
+                        radial-gradient(circle at bottom left, rgba(0, 240, 255, 0.1), transparent),
+                        #0b0c10;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-purple), transparent);
+        }
+
+        .hero-banner h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            background: linear-gradient(135deg, #fff 30%, var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .hero-banner p {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center; /* Mantener centrado el lead del header */
+        }
+
+        /* --- MENÚ MINIMALISTA --- */
+        .tech-nav {
+            background-color: rgba(22, 25, 37, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .tech-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .tech-nav a:hover, .tech-nav a.active {
+            color: var(--neon-cyan);
+        }
+
+        .tech-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--neon-cyan);
+            transition: width 0.3s ease;
+        }
+
+        .tech-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* --- CONTENEDOR --- */
+        .wrapper {
+            max-width: 1140px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        /* --- CONTENIDO JUSTIFICADO --- */
+        p, li {
+            text-align: justify;
+        }
+
+        /* --- SECCIONES INTRODUCTORIAS --- */
+        .main-section {
+            margin-bottom: 80px;
+            scroll-margin-top: 100px;
+        }
+
+        .panel-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .panel-title span {
+            color: var(--neon-purple);
+        }
+
+        .intro-blocks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .crypto-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 35px;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .crypto-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        /* --- MATRIZ DE RIESGOS (TABLA NUEVA) --- */
+        .data-table-wrapper {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .tech-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tech-table th {
+            background-color: var(--bg-surface-alt);
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            padding: 18px 20px;
+            text-align: left;
+        }
+
+        .tech-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .tech-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* --- NUEVO LAYOUT INTERCALADO PARA LOS CIBERDELITOS --- */
+        .showcase-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .threat-item {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: row; /* Estructura horizontal */
+            align-items: stretch;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Hace que las tarjetas pares inviertan el orden (Imagen a la derecha) */
+        .threat-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .threat-item:hover {
+            border-color: rgba(0, 240, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.05);
+        }
+
+        /* NUEVA CAJA FIJA CUADRADA PARA IMÁGENES */
+        .threat-visual {
+            width: 340px;
+            min-width: 340px;
+            background-color: #0b0c10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .threat-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: transform 0.4s ease;
+        }
+
+        .threat-item:hover .threat-visual img {
+            transform: scale(1.03); /* Efecto sutil interactivo */
+        }
+
+        .threat-details {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .threat-details h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .threat-details h3::before {
+            content: '//';
+            color: var(--neon-cyan);
+            font-family: monospace;
+        }
+
+        .threat-anatomy {
+            background-color: rgba(11, 12, 16, 0.4);
+            border-left: 3px solid var(--neon-purple);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 20px;
+        }
+
+        .threat-anatomy h4 {
+            font-size: 0.9rem;
+            color: var(--neon-purple);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+
+        .threat-anatomy ul {
+            list-style: none;
+        }
+
+        .threat-anatomy ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .threat-anatomy ul li::before {
+            content: '─';
+            position: absolute;
+            left: 0;
+            color: var(--border-color);
+        }
+
+        .threat-anatomy ul li strong {
+            color: var(--neon-cyan);
+        }
+
+        .alert-bar {
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.15), transparent);
+            border-left: 3px solid #ef4444;
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            color: #fca5a5;
+        }
+
+        /* --- MEDIDAS DE CONTROL --- */
+        .controls-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .control-panel {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 16px;
+        }
+
+        .control-panel h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: #fff;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .control-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .control-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .control-number {
+            font-family: monospace;
+            color: var(--neon-cyan);
+            background-color: var(--bg-surface-alt);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* --- PROTOCOLO DE DENUNCIAS EN MÉXICO --- */
+        .emergency-hub {
+            background: linear-gradient(135deg, #161925, #0f111a);
+            border: 1px solid var(--neon-purple);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .emergency-hub h3 {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .emergency-hub p {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 40px auto;
+            color: var(--text-secondary);
+        }
+
+        .tiles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .tile {
+            background-color: rgba(11, 12, 16, 0.6);
+            border: 1px solid var(--border-color);
+            padding: 30px 20px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .tile:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-cyan);
+        }
+
+        .tile h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .tile p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .action-link {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+            background-color: var(--bg-surface-alt);
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .action-link:hover {
+            background-color: var(--neon-cyan);
+            color: #000;
+            border-color: var(--neon-cyan);
+        }
+
+        .action-link.alt-btn {
+            color: var(--neon-purple);
+        }
+
+        .action-link.alt-btn:hover {
+            background-color: var(--neon-purple);
+            color: #fff;
+            border-color: var(--neon-purple);
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            background-color: #0b0c10;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 100px;
+        }
+
+        /* --- RESPONSIVIDAD --- */
+        @media (max-width: 992px) {
+            .threat-item, .threat-item:nth-child(even) {
+                flex-direction: column;
+            }
+            .threat-visual {
+                width: 100%;
+                min-width: 100%;
+                height: 260px;
+            }
+            .intro-blocks, .controls-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTROL TOTAL VISUAL - HEADER -->
+    <header class="hero-banner">
+        <h1>Ciberseguridad</h1>
+        <p>Documentación técnica estructurada sobre los esquemas de fraude, explotación y vulnerabilidades en infraestructuras digitales modernas.</p>
+    </header>
+
+    <!-- ENLACES DE CONTROL INTERNO -->
+    <nav class="tech-nav">
+        <a href="#analisis">Vector Inicial</a>
+        <a href="#catalogo">Catálogo de Amenazas</a>
+        <a href="#defensas">Protocolos Defensivos</a>
+        <a href="#lineas">Enlaces de Denuncia</a>
+    </nav>
+
+    <div class="wrapper">
+        
+        <!-- SECCIÓN INTRODUCTORIA -->
+        <section id="analisis" class="main-section">
+            <h2 class="panel-title"><span>01 /</span> Entorno Legal y Naturaleza de las Amenazas</h2>
+            
+            <div class="intro-blocks">
+                <div class="crypto-card">
+                    <h3>Definición Sistemática</h3>
+                    <p>El espectro del cibercrimen define a toda operación ilegal que explota la arquitectura de hardware o el software de sistemas conectados como vector principal. Las redes globales han transformado los delitos locales en operaciones transnacionales de alta velocidad, donde los atacantes aprovechan infraestructuras descentralizadas para ocultar su identidad y borrar los registros digitales del crimen de forma instantánea.</p>
+                </div>
+                <div class="crypto-card">
+                    <h3>Gobernanza e Investigación Internacional</h3>
+                    <p>La persecución de incidentes digitales se rige bajo acuerdos globales como el Tratado de Budapest, diseñado para estandarizar las leyes cibernéticas penales entre países y agilizar la entrega mutua de evidencias tecnológicas. La complejidad actual radica en que los datos viajan más rápido que los procesos legales ordinarios, exigiendo brigadas técnicas activas 24/7 en los ministerios públicos.</p>
+                </div>
+            </div>
+
+            <div class="data-table-wrapper">
+                <table class="tech-table">
+                    <thead>
+                        <tr>
+                            <th>Ecosistema</th>
+                            <th>Riesgo Principal Detectado</th>
+                            <th>Consecuencia Técnica e Institucional</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Usuarios Menores</strong></td>
+                            <td>Ingeniería social enfocada a vulnerar su intimidad.</td>
+                            <td>Trauma psicológico severo, extorsión digital recurrente y daños permanentes a la reputación personal.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Usuarios Adultos</strong></td>
+                            <td>Campañas de robo de identidad y activos financieros.</td>
+                            <td>Compromiso total de cuentas bancarias, pérdida patrimonial directa y suplantación de identidad jurídica.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Corporativos</strong></td>
+                            <td>Cifrado forzado de sistemas e intrusiones de red.</td>
+                            <td>Interrupción masiva de servicios, pérdidas de capital de trabajo y multas por filtración de datos de terceros.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN INTERCALADA DE LOS 8 DELITOS -->
+        <section id="catalogo" class="main-section">
+            <h2 class="panel-title"><span>02 /</span> Análisis Detallado de Incidentes (Material Audiovisual)</h2>
+            
+            <div class="showcase-container">
+
+                <!-- 1. CIBERACOSO -->
+                <article class="threat-item">
+                    <div class="threat-visual">
+                        <img src="1.jpg" alt="Ciberacoso">
+                    </div>
+                    <div class="threat-details">
+                        <h3>Ciberacoso</h3>
+                        <p>Es una campaña de hostigamiento sistemática y prolongada en el tiempo dirigida hacia una víctima específica a través de plataformas interactivas. Al invadir los entornos móviles del afectado de manera ininterrumpida, elimina la sensación de seguridad en su vida cotidiana, extendiendo la violencia digital mucho más allá de los espacios escolares o laborales tradicionales.</p>
+                        <div class="threat-anatomy">
+                            <h4>Modalidades Operativas:</h4>
+                            <ul>
+                                <li><strong>Linchanmiento Digital:</strong> Coordinación de perfiles para enviar descalificaciones en masa.</li>
+                                <li><strong>Intimidación explícita:</strong> Amenazas recurrentes contra la integridad física o el entorno social del menor.</li>
+                                <li><strong>Falsificación de Hechos:</strong> Difusión de narrativas falsas dirigidas a destruir el prestigio de la víctima.</li>
+                            </ul>
+                        </div>
+                        <div class="alert-bar">Impacto clínico: Provoca cuadros severos de ansiedad, aislamiento social crónico y vulnerabilidad psicológica extrema.</div>
+                    </div>
+                </article>
+
+                <!-- 2. GROOMING -->
+                <article class="threat-item">
+                    <div class="threat-visual">
+                        <img src="2.jpg" alt="Grooming">
+                    </div>
+                    <div class="threat-details">
+                        <h3>Grooming</h3>
+                        <p>Estrategia delictiva ejecutada por un adulto que, mediante perfiles falsos en plataformas digitales frecuentadas por menores (videojuegos, salas de chat o redes), simula simpatía e interés para romper las barreras defensivas del niño o adolescente. El fin principal de esta manipulación psicológica es establecer un lazo afectivo antes de derivar a demandas explícitas.</p>
+                        <div class="threat-anatomy">
+                            <h4>Fases del Proceso de Engaño:</h4>
+                            <ul>
+                                <li><strong>Aislamiento Progresivo:</strong> El agresor convence al menor de ocultar la relación a sus tutores legales.</li>
+                                <li><strong>Coerción de Material:</strong> Manipulación directa para obtener contenido gráfico de carácter íntimo.</li>
+                                <li><strong>Planificación de Encuentro:</strong> Transición de la coacción digital hacia citas en el entorno físico real.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. SEXTING -->
+                <article class="threat-item">
+                    <div class="threat-visual">
+                        <img src="3.jpg" alt="Sexting">
+                    </div>
+                    <div class="threat-details">
+                        <h3>Sexting</h3>
+                        <p>Práctica que consiste en el envío o distribución consentida de imágenes, videoclips o textos con connotación erótica o explícita a través de dispositivos de comunicación. Aunque el intercambio original ocurra bajo un entorno de mutua confianza, la digitalización de los archivos provoca una pérdida total de control sobre su destino final.</p>
+                        <div class="threat-anatomy">
+                            <h4>Derivaciones Críticas de Riesgo:</h4>
+                            <ul>
+                                <li><strong>Sexting de Confianza:</strong> Archivos expuestos a brechas de seguridad o pérdidas del dispositivo físico.</li>
+                                <li><strong>Sextorsión:</strong> Chantaje delictivo perpetrado por un tercero que exige sumas económicas o nuevos contenidos bajo la amenaza de difundir las imágenes originales.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. ROBO DE INFORMACIÓN -->
+                <article class="threat-item">
+                    <div class="threat-visual">
+                        <img src="4.jpg" alt="Robo de Información">
+                    </div>
+                    <div class="threat-details">
+                        <h3>Robo de Información</h3>
+                        <p>La sustracción ilegítima de datos personales o financieros representa la base económica del cibercrimen masivo. La ausencia de mecanismos de protección robustos en los terminales de los usuarios permite a redes criminales interceptar credenciales corporativas y bancarias indispensables para comprometer la huella digital completa del afectado.</p>
+                        <div class="threat-anatomy">
+                            <h4>Categorías de Exfiltración de Datos:</h4>
+                            <ul>
+                                <li><strong>Datos de Transacción:</strong> Robo de claves de seguridad de tarjetas de crédito para consumos ilegales.</li>
+                                <li><strong>Identidades Fiscales:</strong> Extracción de credenciales oficiales para solicitar instrumentos financieros fraudulentos.</li>
+                                <li><strong>Credenciales Maestras:</strong> Captura de accesos a correos raíz para secuestrar cuentas vinculadas.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. PORNOGRAFÍA INFANTIL -->
+                <article class="threat-item">
+                    <div class="threat-visual">
+                        <img src="5.jpg" alt="Pornografía Infantil">
+                    </div>
+                    <div class="threat-details">
+                        <h3>Pornografía Infantil</h3>
+                        <p>Delito de lesa humanidad de carácter transnacional enfocado en la producción, almacenamiento, posesión o tráfico de contenidos multimedia que exhiban abusos explícitos cometidos contra personas menores de edad. Este ilícito es combatido de forma unificada por todas las agencias de inteligencia global mediante penas severas de privación de la libertad.</p>
+                        <div class="threat-anatomy">
+                            <h4>Consecuencias del Delito:</h4>
+                            <ul>
+                                <li><strong>Anulación Total de Derechos:</strong> Los derechos humanos del menor son destruidos con fines comerciales ilegales.</li>
+                                <li><strong>Daño Imperecedero:</strong> La permanencia de los archivos en servidores oscuros revictimiza de por vida al afectado cada vez que el material vuelve a ser consultado.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. SPAM / PHISHING -->
+                <article class="threat-item">
+                    <div class="threat-visual">
+                        <img src="6.jpg" alt="Spam y Phishing">
+                    </div>
+                    <div class="threat-details">
+                        <h3>Spam (Correo Basura / Phishing)</h3>
+                        <p>El spam define la distribución masiva de mensajes comerciales electrónicos no solicitados. En la actualidad, esta práctica ha dejado de ser una simple molestia publicitaria para convertirse en el canal logístico preferido para inyectar técnicas avanzadas de suplantación de identidad (Phishing) diseñadas para engañar al usuario.</p>
+                        <div class="threat-anatomy">
+                            <h4>Variantes del Vector de Engaño:</h4>
+                            <ul>
+                                <li><strong>Phishing dirigido:</strong> Notificaciones bancarias clonadas con enlaces maliciosos para capturar claves secretas.</li>
+                                <li><strong>Scams de Lotería:</strong> Promesas de falsas ganancias corporativas que solicitan transferencias bancarias anticipadas.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. MALWARE -->
+                <article class="threat-item">
+                    <div class="threat-visual">
+                        <img src="7.jpg" alt="Malware">
+                    </div>
+                    <div class="threat-details">
+                        <h3>Malware (Software Malicioso)</h3>
+                        <p>Código ejecutable diseñado deliberadamente para comprometer la confidencialidad, integridad o disponibilidad de un sistema informático sin la autorización del administrador. Su despliegue silencioso permite a entidades delictivas operar desde ubicaciones remotas y tomar control absoluto de los recursos de la máquina infectada.</p>
+                        <div class="threat-anatomy">
+                            <h4>Esquemas Técnicos Clave:</h4>
+                            <ul>
+                                <li><strong>Troyanos de Acceso Remoto:</strong> Programas camuflados que abren puertos traseros para espionaje de datos.</li>
+                                <li><strong>Keyloggers Activos:</strong> Software espía encargado de capturar cada pulsación del teclado del usuario.</li>
+                                <li><strong>Ransomware:</strong> Algoritmos avanzados que encriptan el almacenamiento del equipo, exigiendo pagos en criptoactivos para su liberación.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 8. ZOOMBOMBING -->
+                <article class="threat-item">
+                    <div class="threat-visual">
+                        <img src="8.jpg" alt="Zoombombing">
+                    </div>
+                    <div class="threat-details">
+                        <h3>Zoombombing</h3>
+                        <p>Intrusión no autorizada en sesiones de videoconferencia corporativas o escolares por parte de agentes externos. Estas irrupciones aprovechan las fallas de configuración en los enlaces de acceso de plataformas de llamadas masivas, irrumpiendo de forma agresiva en flujos informativos sensibles o educativos.</p>
+                        <div class="threat-anatomy">
+                            <h4>Objetivos Técnicos del Intruso:</h4>
+                            <ul>
+                                <li><strong>Interrupción Colectiva:</strong> Transmisión forzada de material ofensivo o pornográfico frente a los asistentes.</li>
+                                <li><strong>Extracción de Datos:</strong> Grabación ilegal de las ponencias, nombres de usuarios y datos corporativos ventilados en la sesión.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE DEFENSAS -->
+        <section id="defensas" class="main-section">
+            <h2 class="panel-title"><span>03 /</span> Decálogo de Seguridad y Políticas Preventivas</h2>
+            
+            <div class="controls-layout">
+                <div class="control-panel">
+                    <h3>Salvaguarda de Entornos Familiares</h3>
+                    <div class="control-list">
+                        <div class="control-item">
+                            <span class="control-number">01</span>
+                            <p><strong>Ubicación de Terminales:</strong> Disponer los equipos de cómputo en zonas comunes del hogar para facilitar una moderación activa del entorno digital de los menores.</p>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-number">02</span>
+                            <p><strong>Filtros Parentales:</strong> Habilitar restricciones de software nativas para bloquear consultas explícitas y detener instalaciones automatizadas de aplicaciones.</p>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-number">03</span>
+                            <p><strong>Educación ante Desconocidos:</strong> Concientizar a los menores de edad bajo la premisa técnica de que cualquier perfil en red constituye una identidad no verificada.</p>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-number">04</span>
+                            <p><strong>Capa de Privacidad:</strong> Restringir de forma estricta el uso de uniformes escolares, geolocalizaciones activas o rutinas diarias en perfiles públicos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-panel">
+                    <h3>Protocolos de Higiene Tecnológica</h3>
+                    <div class="control-list">
+                        <div class="control-item">
+                            <span class="control-number">05</span>
+                            <p><strong>Complejidad Alfanumérica:</strong> Descartar combinaciones basadas en datos personales evidentes. Utilizar estructuras de alta entropía que incluyan variables especiales.</p>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-number">06</span>
+                            <p><strong>Autenticación Multifactor (2FA):</strong> Desplegar el doble factor de verificación mediante aplicaciones criptográficas en todas las raíces de correos.</p>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-number">07</span>
+                            <p><strong>Auditoría de Enlaces:</strong> Rechazar de forma preventiva cualquier hipervínculo que exija actualizaciones inmediatas de credenciales bancarias.</p>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-number">08</span>
+                            <p><strong>Políticas de Parcheo:</strong> Instalar con prioridad absoluta todas las actualizaciones críticas de seguridad del núcleo del sistema operativo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE CANALES DE DENUNCIA -->
+        <section id="lineas" class="main-section">
+            <h2 class="panel-title"><span>04 /</span> Plan de Contingencia y Enlaces Oficiales</h2>
+            
+            <div class="emergency-hub">
+                <h3>Respuesta Operativa ante Amenazas</h3>
+                <p>Si se confirma una vulneración o sospecha de fraude digital, es fundamental preservar la evidencia tecnológica sin alteraciones (capturas de pantalla con metadatos completos y registros de red) para asegurar su validez en un proceso penal formal.</p>
+                
+                <div class="tiles-container">
+                    <div class="tile">
+                        <h4>Policía Cibernética Edoméx</h4>
+                        <p>Atención prioritaria e investigaciones especializadas dentro del Estado de México.</p>
+                        <a href="tel:7222758333" class="action-link">Llamar al 722 275 8333</a>
+                    </div>
+
+                    <div class="tile">
+                        <h4>Centro Federal de Respuesta</h4>
+                        <p>Línea directa ciudadana para la atención de incidentes a nivel nacional.</p>
+                        <a href="tel:088" class="action-link">Llamar al 088 (Federal)</a>
+                    </div>
+
+                    <div class="tile">
+                        <h4>Soporte Vía Correo</h4>
+                        <p>Envío formal de evidencias técnicas digitales, capturas de pantalla y URLs maliciosas.</p>
+                        <a href="mailto:cibernetica.edomex@ssedomex.gob.mx" class="action-link alt-btn">Enviar Evidencias</a>
+                    </div>
+
+                    <div class="tile">
+                        <h4>Plataforma Oficial</h4>
+                        <p>Acceso al catálogo de alertas institucionales del Gobierno del Estado de México.</p>
+                        <a href="https://ciberseguridad.edomex.gob.mx/" target="_blank" class="action-link">Ver Portal Edoméx</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+   
+
+</body>
+</html>
